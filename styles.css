@@ -1,0 +1,1472 @@
+/* ===================================
+   RESET Y VARIABLES
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de Colores */
+    --primary-blue: #0066CC;
+    --secondary-gold: #FFD700;
+    --accent-red: #E63946;
+    --dark-bg: #0a0e27;
+    --darker-bg: #050714;
+    --light-text: #ffffff;
+    --gray-text: #b8b8b8;
+
+    /* Colombia Colors */
+    --colombia-yellow: #FCD116;
+    --colombia-blue: #003893;
+    --colombia-red: #CE1126;
+
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, #0066CC 0%, #003d7a 100%);
+    --gradient-gold: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    --gradient-hero: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0066CC 100%);
+    --gradient-colombia: linear-gradient(135deg, #FCD116 0%, #003893 50%, #CE1126 100%);
+
+    /* Sombras */
+    --shadow-large: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 30px rgba(255, 215, 0, 0.5);
+    --shadow-glow-blue: 0 0 30px rgba(0, 102, 204, 0.5);
+}
+
+/* ===================================
+   TIPOGRAFÍA Y BODY
+   =================================== */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--darker-bg);
+    color: var(--light-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: 3px;
+}
+
+/* ===================================
+   NAVEGACIÓN
+   =================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10, 14, 39, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--secondary-gold);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-img {
+    width: 50px;
+    height: 50px;
+    filter: drop-shadow(0 5px 15px rgba(255, 215, 0, 0.5));
+    transition: transform 0.3s ease;
+    border-radius: 40%;
+}
+
+.logo-img:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.logo-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 1rem;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--secondary-gold);
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--gradient-gold);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 80%;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    background: var(--secondary-gold);
+    transition: all 0.3s ease;
+}
+
+/* ===================================
+   HERO SECTION
+   =================================== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8rem 2rem 4rem;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-hero);
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: overlay;
+    z-index: -1;
+}
+
+.hero-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 102, 204, 0.1) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite;
+}
+
+.hero-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 14, 39, 0.7);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    max-width: 1200px;
+}
+
+.hero-title {
+    font-size: clamp(4rem, 15vw, 12rem);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 40px rgba(255, 215, 0, 0.8),
+                 0 0 80px rgba(0, 102, 204, 0.6);
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 0 0 40px rgba(255, 215, 0, 0.8),
+                     0 0 80px rgba(0, 102, 204, 0.6);
+    }
+    50% {
+        text-shadow: 0 0 60px rgba(255, 215, 0, 1),
+                     0 0 120px rgba(0, 102, 204, 0.8);
+    }
+}
+
+.hero-subtitle {
+    font-size: clamp(1.2rem, 3vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 2rem;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Hero Trophy */
+.hero-trophy {
+    width: clamp(120px, 15vw, 200px);
+    height: auto;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 20px 60px rgba(255, 215, 0, 0.8));
+    animation: float 4s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.hero-trophy:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 30px 80px rgba(255, 215, 0, 1));
+}
+
+.hero-flags {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+}
+
+/* Flag Containers for Images */
+.flag-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.flag-container:hover {
+    transform: translateY(-10px);
+}
+
+.flag-img {
+    width: clamp(100px, 12vw, 150px);
+    height: auto;
+    border-radius: 10px;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    transition: all 0.3s ease;
+}
+
+.flag-img:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 20px 60px rgba(255, 215, 0, 0.8));
+}
+
+.flag-img-small {
+    width: clamp(60px, 8vw, 80px);
+    height: auto;
+    border-radius: 8px;
+    filter: drop-shadow(0 5px 20px rgba(0, 0, 0, 0.5));
+    transition: all 0.3s ease;
+}
+
+.flag-label {
+    font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--secondary-gold);
+}
+
+.flag-emoji {
+    font-size: clamp(4rem, 8vw, 8rem);
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.flag-emoji:nth-child(1) { animation-delay: 0s; }
+.flag-emoji:nth-child(2) { animation-delay: 0.5s; }
+.flag-emoji:nth-child(3) { animation-delay: 1s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.flag-emoji:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3rem, 6vw, 6rem);
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--gray-text);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--secondary-gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.scroll-arrow {
+    font-size: 2rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* ===================================
+   SECCIONES GENERALES
+   =================================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 6rem 0;
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    text-align: center;
+    margin-bottom: 4rem;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 60px rgba(255, 215, 0, 0.3);
+}
+
+/* ===================================
+   INFO SECTION
+   =================================== */
+.info-section {
+    background: var(--dark-bg);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary-gold);
+    box-shadow: var(--shadow-glow);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.card-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 10px 20px rgba(255, 215, 0, 0.3));
+}
+
+.info-card h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-gold);
+}
+
+.info-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--gray-text);
+}
+
+/* ===================================
+   TIMELINE SECTION
+   =================================== */
+.timeline-section {
+    background: var(--darker-bg);
+}
+
+.timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-gold);
+}
+
+.timeline-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row-reverse;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    background: var(--secondary-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    z-index: 10;
+}
+
+.timeline-content {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 15px;
+    border-left: 4px solid var(--secondary-gold);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-medium);
+}
+
+.timeline-content h3 {
+    font-size: 2rem;
+    color: var(--secondary-gold);
+    margin-bottom: 1rem;
+}
+
+.timeline-content p {
+    font-size: 1.1rem;
+    color: var(--gray-text);
+}
+
+/* ===================================
+   FEATURED SECTION (COLOMBIA)
+   =================================== */
+.featured-section {
+    background: var(--dark-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.featured-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 50%, rgba(252, 209, 22, 0.1) 0%, transparent 50%);
+}
+
+.featured-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.featured-tag {
+    display: inline-block;
+    background: var(--gradient-gold);
+    color: var(--darker-bg);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.featured-title {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    margin-bottom: 2rem;
+    background: var(--gradient-colombia);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.featured-description {
+    font-size: 1.3rem;
+    line-height: 2;
+    color: var(--gray-text);
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--gradient-gold);
+    color: var(--darker-bg);
+    padding: 1.5rem 3rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-medium);
+}
+
+.cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-glow);
+}
+
+.cta-button.secondary {
+    background: transparent;
+    border: 3px solid var(--secondary-gold);
+    color: var(--secondary-gold);
+}
+
+.cta-button.secondary:hover {
+    background: var(--secondary-gold);
+    color: var(--darker-bg);
+}
+
+.featured-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.colombia-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4rem;
+    border-radius: 30px;
+    border: 3px solid var(--colombia-yellow);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 60px rgba(252, 209, 22, 0.3);
+}
+
+.colombia-flag {
+    font-size: 10rem;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+.colombia-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    letter-spacing: 5px;
+    background: var(--gradient-colombia);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Featured Section Images */
+.colombia-logo-img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 10px 30px rgba(252, 209, 22, 0.5));
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+}
+
+.colombia-logo-img:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.colombia-team-img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 20px;
+    border: 3px solid var(--colombia-yellow);
+    filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.7));
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.colombia-team-img:hover {
+    transform: scale(1.05);
+    border-color: var(--colombia-blue);
+    filter: drop-shadow(0 30px 80px rgba(252, 209, 22, 0.6));
+}
+
+.colombia-flag-emoji {
+    font-size: 6rem;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ===================================
+   COLOMBIA PAGE SPECIFIC
+   =================================== */
+.colombia-page {
+    background: var(--darker-bg);
+}
+
+.colombia-hero {
+    background: linear-gradient(135deg, #FCD116 0%, #003893 50%, #CE1126 100%);
+}
+
+.colombia-bg {
+    background: linear-gradient(135deg, #0a0e27 0%, #FCD116 30%, #003893 60%, #CE1126 100%);
+}
+
+.colombia-flag-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.colombia-flag-img {
+    width: clamp(150px, 20vw, 300px);
+    height: auto;
+    filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.8));
+    border-radius: 15px;
+    animation: pulse-colombia 2s ease-in-out infinite;
+    border: 4px solid var(--colombia-yellow);
+}
+
+.colombia-logo-hero {
+    width: clamp(80px, 10vw, 120px);
+    height: auto;
+    filter: drop-shadow(0 10px 40px rgba(252, 209, 22, 0.8));
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+}
+
+.colombia-logo-hero:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+@keyframes pulse-colombia {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.colombia-title {
+    color: var(--light-text);
+    text-shadow:
+        0 0 40px rgba(252, 209, 22, 1),
+        0 0 80px rgba(0, 56, 147, 0.8),
+        0 0 120px rgba(206, 17, 38, 0.6);
+}
+
+.hero-motto {
+    margin-top: 2rem;
+}
+
+.motto-text {
+    font-size: clamp(1rem, 2vw, 1.8rem);
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #FCD116 20%, #ffffff 50%, #CE1126 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Expectations Section */
+.expectations-section {
+    background: var(--darker-bg);
+}
+
+.expectations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.expectation-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border-left: 5px solid var(--colombia-yellow);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.expectation-card:hover {
+    transform: translateX(10px);
+    box-shadow: -10px 0 40px rgba(252, 209, 22, 0.3);
+}
+
+.expectation-card.big-card {
+    grid-column: span 2;
+    border-left: 5px solid var(--colombia-blue);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-header .card-icon {
+    font-size: 3rem;
+    margin: 0;
+}
+
+.card-header h3 {
+    font-size: 2rem;
+    color: var(--colombia-yellow);
+}
+
+.expectation-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--gray-text);
+}
+
+/* Players Section */
+.players-section {
+    background: var(--dark-bg);
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.player-card {
+    background: linear-gradient(135deg, rgba(252, 209, 22, 0.1) 0%, rgba(0, 56, 147, 0.1) 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 2px solid var(--colombia-yellow);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.player-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(252, 209, 22, 0.2) 0%, transparent 70%);
+    transition: all 0.4s ease;
+}
+
+.player-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 60px rgba(252, 209, 22, 0.4);
+    border-color: var(--colombia-blue);
+}
+
+.player-card:hover::before {
+    top: -20%;
+    right: -20%;
+}
+
+.player-photo {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    border: 3px solid var(--colombia-yellow);
+    filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.6));
+    transition: all 0.3s ease;
+}
+
+.player-card:hover .player-photo {
+    border-color: var(--colombia-blue);
+    transform: scale(1.05);
+    filter: drop-shadow(0 20px 60px rgba(252, 209, 22, 0.5));
+}
+
+.player-number {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 6rem;
+    color: rgba(255, 255, 255, 0.1);
+    z-index: 1;
+}
+
+.player-info {
+    position: relative;
+    z-index: 2;
+}
+
+.player-info h3 {
+    font-size: 2.5rem;
+    color: var(--colombia-yellow);
+    margin-bottom: 0.5rem;
+}
+
+.player-position {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--colombia-blue);
+    letter-spacing: 2px;
+    margin-bottom: 0.3rem;
+}
+
+.player-club {
+    font-size: 1.1rem;
+    color: var(--gray-text);
+    margin-bottom: 1rem;
+}
+
+.player-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--gray-text);
+}
+
+/* History Section */
+.history-section {
+    background: var(--darker-bg);
+}
+
+.history-timeline {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    border-left: 4px solid var(--gray-text);
+    transition: all 0.3s ease;
+}
+
+.history-item.highlight {
+    border-left-color: var(--colombia-yellow);
+    background: rgba(252, 209, 22, 0.05);
+}
+
+.history-item.future {
+    border-left-color: var(--colombia-blue);
+    background: rgba(0, 56, 147, 0.1);
+}
+
+.history-item:hover {
+    transform: translateX(10px);
+    box-shadow: var(--shadow-medium);
+}
+
+.history-year {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    color: var(--colombia-yellow);
+    display: flex;
+    align-items: center;
+}
+
+.history-content h3 {
+    font-size: 1.8rem;
+    color: var(--light-text);
+    margin-bottom: 0.5rem;
+}
+
+.history-content p {
+    font-size: 1.1rem;
+    color: var(--gray-text);
+    line-height: 1.6;
+}
+
+.history-img {
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid var(--colombia-yellow);
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.history-item:hover .history-img {
+    transform: scale(1.05);
+    border-color: var(--colombia-blue);
+    filter: drop-shadow(0 20px 50px rgba(252, 209, 22, 0.5));
+}
+
+/* Importance Section */
+.importance-section {
+    background: var(--dark-bg);
+}
+
+.importance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.importance-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+}
+
+.importance-card:hover {
+    border-color: var(--colombia-yellow);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(252, 209, 22, 0.3);
+}
+
+.conmebol-logo {
+    width: 80px;
+    height: auto;
+    margin: 0 auto 1rem;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4));
+    transition: transform 0.3s ease;
+}
+
+.conmebol-logo:hover {
+    transform: scale(1.1);
+}
+
+.importance-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 10px 30px rgba(252, 209, 22, 0.3));
+}
+
+.importance-card h3 {
+    font-size: 2rem;
+    color: var(--colombia-yellow);
+    margin-bottom: 1rem;
+}
+
+.importance-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--gray-text);
+}
+
+/* Colombia CTA */
+.colombia-cta {
+    background: linear-gradient(135deg, #FCD116 0%, #003893 50%, #CE1126 100%);
+}
+
+.cta-section {
+    padding: 6rem 0;
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-size: clamp(3rem, 6vw, 6rem);
+    margin-bottom: 1rem;
+    text-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cta-content p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ===================================
+   SEDES PAGE
+   =================================== */
+.sedes-hero .hero-flags {
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.country-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.venues-section {
+    padding: 6rem 0;
+    background: var(--darker-bg);
+}
+
+.venues-section.mexico-section {
+    background: var(--dark-bg);
+}
+
+.venues-section.canada-section {
+    background: var(--darker-bg);
+}
+
+.venues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.venue-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border-top: 4px solid var(--primary-blue);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+}
+
+.stadium-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    border: 3px solid var(--primary-blue);
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    transition: all 0.3s ease;
+}
+
+.venue-card:hover .stadium-img {
+    transform: scale(1.05);
+    border-color: var(--secondary-gold);
+    filter: drop-shadow(0 20px 50px rgba(255, 215, 0, 0.5));
+}
+
+.venue-card.highlight-venue .stadium-img {
+    border-color: var(--secondary-gold);
+}
+
+.venue-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0, 102, 204, 0.4);
+    border-top-color: var(--secondary-gold);
+}
+
+.venue-card.highlight-venue {
+    border-top: 4px solid var(--secondary-gold);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.venue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.venue-city {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--secondary-gold);
+    letter-spacing: 2px;
+}
+
+.venue-tag {
+    background: var(--gradient-gold);
+    color: var(--darker-bg);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.venue-stadium {
+    font-size: 2.5rem;
+    color: var(--light-text);
+    margin-bottom: 1rem;
+}
+
+.venue-info {
+    margin-bottom: 1.5rem;
+}
+
+.venue-capacity {
+    font-size: 1.1rem;
+    color: var(--gray-text);
+    font-weight: 700;
+}
+
+.venue-description {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--gray-text);
+}
+
+/* Stats Section */
+.stats-section {
+    background: var(--dark-bg);
+    padding: 6rem 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.stat-box {
+    background: var(--gradient-primary);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-large);
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.stat-number-big {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 6rem;
+    line-height: 1;
+    color: var(--secondary-gold);
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.stat-label-big {
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--light-text);
+    margin-top: 1rem;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+.footer {
+    background: var(--darker-bg);
+    border-top: 2px solid var(--secondary-gold);
+    padding: 4rem 0 2rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-gold);
+}
+
+.footer-logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 5px 15px rgba(255, 215, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.footer-logo:hover {
+    transform: scale(1.1);
+}
+
+.footer-flags {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.footer-flags img {
+    width: 50px;
+    height: auto;
+    border-radius: 5px;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.footer-flags img:hover {
+    transform: scale(1.1);
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--light-text);
+}
+
+.footer-section p {
+    color: var(--gray-text);
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+    color: var(--gray-text);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: var(--secondary-gold);
+    padding-left: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--gray-text);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: rgba(10, 14, 39, 0.98);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 2rem 0;
+        border-top: 2px solid var(--secondary-gold);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .featured-content {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline::before {
+        left: 30px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(odd) {
+        flex-direction: row;
+        padding-left: 60px;
+    }
+
+    .timeline-dot {
+        left: 30px;
+    }
+
+    .expectation-card.big-card {
+        grid-column: span 1;
+    }
+
+    .history-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .history-year {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-stats {
+        gap: 2rem;
+    }
+
+    .info-grid,
+    .venues-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================================
+   ANIMACIONES ADICIONALES
+   =================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.info-card,
+.expectation-card,
+.player-card,
+.venue-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Glitch Effect (opcional) */
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    animation: glitch-1 2s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    transform: translate(-0.025em, -0.0125em);
+    opacity: 0.8;
+}
+
+.glitch::after {
+    animation: glitch-2 2s infinite;
+    clip-path: polygon(0 80%, 100% 20%, 100% 100%, 0 100%);
+    transform: translate(0.0125em, 0.025em);
+    opacity: 0.8;
+}
+
+@keyframes glitch-1 {
+    0%, 100% {
+        transform: translate(0);
+    }
+    33% {
+        transform: translate(-0.05em, -0.025em);
+    }
+    66% {
+        transform: translate(0.025em, 0.05em);
+    }
+}
+
+@keyframes glitch-2 {
+    0%, 100% {
+        transform: translate(0);
+    }
+    33% {
+        transform: translate(0.05em, 0.025em);
+    }
+    66% {
+        transform: translate(-0.025em, -0.05em);
+    }
+}
